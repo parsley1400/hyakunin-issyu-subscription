@@ -1,0 +1,45 @@
+<form action="/search/playlist" method="get">
+    <input class="search" type="text" name="keyword" placeholder="&#xf002;">
+</form>
+<div class="playlist-search-content">
+    <% @results.each do |playlist| %>
+        <% @length = MusicPlaylist.where(playlist_id: playlist.id).length %>
+        <a href="/playlist/<%= playlist.id %>">
+            <div class="playlist-search-box">
+                <div class="playlist-search-icon-all">
+                    <% if @length > 3 %>
+                        <% @ids = MusicPlaylist.where(playlist_id: playlist.id).limit(4) %>
+                            <% @ids.each.with_index(1) do |id, index| %>
+                                <% @color = Music.find(id.music_id).color %>
+                                <div class="playlist-search-icon playlist-search-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                            <% end %>
+                    <% elsif @length > 2 %>
+                        <% @ids = MusicPlaylist.where(playlist_id: playlist.id) %>
+                            <% @ids.each.with_index(1) do |id, index| %>
+                                <% @color = Music.find(id.music_id).color %>
+                                <% if index == 3 %>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                                <% else %>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                                <% end %>
+                            <% end %>
+                    <% elsif @length > 1 %>
+                        <% @ids = MusicPlaylist.where(playlist_id: playlist.id) %>
+                            <% @ids.each.with_index(1) do |id, index| %>
+                                <% @color = Music.find(id.music_id).color %>
+                                <% if index == 1 %>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                                <% else %>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                                    <div class="playlist-search-icon playlist-search-icon-<%= index + 2 %>" style="background: #<%= @color %>"></div>
+                                <% end %>
+                            <% end %>
+                    <% end %>
+                </div>
+                <div class="playlist-search-title"><%= playlist.name %></div>
+            </div>
+        </a>
+    <% end %>
+</div>

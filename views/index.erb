@@ -1,0 +1,42 @@
+<form action="/search/music" method="get">
+    <input class="search" type="text" name="keyword" placeholder="&#xf002;">
+</form>
+<h1>今週のランキング</h1>
+<div class="top-ranking">
+    <% @musics.each_with_index do |music, i| %>
+        <a href="/music/<%= music.id %>">
+            <div class="box-small">
+                <div class="icon-small" style="background: #<%= music.color %>"></div>
+                <p class="rank-small"><%= i + 1 %></p>
+                <p class="text-small"><%= music.first_1 %> <%= music.first_2 %> <%= music.first_3 %> <%= music.second_1 %> <%= music.second_2 %></p>
+                <div class="border-small"></div>
+            </div>
+        </a>
+    <% end %>
+</div>
+<a href="/ranking"><i class="fas fa-arrow-right top-arrow"></i></a>
+
+<h1 style="margin-top:70px;">プレイリスト</h1>
+<div class="playlist-content">
+    <% @playlists.each do |playlist| %>
+        <% @ids = MusicPlaylist.where(playlist_id: playlist.id).limit(4) %>
+        <a href="/playlist/<%= playlist.id %>">
+            <div class="playlist-box">
+                <div class="playlist-icon-all">
+                    <% @ids.each.with_index(1) do |id, index| %>
+                        <% @color = Music.find(id.music_id).color %>
+                        <div class="playlist-icon playlist-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                    <% end %>
+                </div>
+                <div class="playlist-title"><%= playlist.name %></div>
+            </div>
+        </a>
+    <% end %>
+</div>
+<a href="/playlist" style="margin-bottom:30px;"><i class="fas fa-arrow-right top-arrow"></i></a>
+
+<script>
+// function doReload() {
+//     window.location.reload();
+// }
+</script>

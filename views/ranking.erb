@@ -1,0 +1,14 @@
+<h1 class="ranking-h1">今週のランキング</h1>
+<a href="/"><i class="fas fa-undo-alt ranking-arrow"></i></a>
+<div class="ranking-content">
+    <% @musics.each_with_index do |music, i| %>
+        <a href="/music/<%= music.id %>">
+            <div class="box-small">
+                <div class="icon-small" style="background: #<%= music.color %>"></div>
+                <p class="rank-small"><%= i + 1 %></p>
+                <p class="text-small"><%= music.first_1 %> <%= music.first_2 %> <%= music.first_3 %> <%= music.second_1 %> <%= music.second_2 %></p>
+                <div class="border-small"></div>
+            </div>
+        </a>
+    <% end %>
+</div>

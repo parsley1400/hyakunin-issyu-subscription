@@ -1,0 +1,48 @@
+<div class="music-content">
+    <div class="music-top">
+        <div class="music-icon" style="background: #<%= @music.color %>">
+        <% if @music.id == 6 %>
+            <div class="music-text">
+                <p style="color: rgba(28,28,28,0.5)"><%= @music.first_1 %></p>
+                <p style="color: rgba(28,28,28,0.5)"><%= @music.first_2 %></p>
+                <p style="color: rgba(28,28,28,0.5)"><%= @music.first_3 %></p>
+                <p style="color: rgba(28,28,28,0.5)"><%= @music.second_1 %></p>
+                <p style="color: rgba(28,28,28,0.5)"><%= @music.second_2 %></p>
+            </div>
+        <% else %>
+            <div class="music-text">
+                <p><%= @music.first_1 %></p>
+                <p><%= @music.first_2 %></p>
+                <p><%= @music.first_3 %></p>
+                <p><%= @music.second_1 %></p>
+                <p><%= @music.second_2 %></p>
+            </div>
+        <% end %>
+        </div>
+        <p class="music-writer"><%= @music.writer %></p>
+        <% @tagids.each do |tagid| %>
+            <% @tag = Tag.find(tagid.tag_id) %>
+            <p class="music-tag">#<%= @tag.name %></p>
+        <% end %>
+    </div>
+    <div class="music-translation" style="border-top: 0.5px solid #<%= @music.color %>; border-bottom: 0.5px solid #<%= @music.color %>;">
+        <p><%= @music.translation %></p>
+    </div>
+    <div class="music-play">
+        <% @musics.each_with_index do |music, i|%>
+        <% if music.id == @music.id %>
+        <% @prev = @musics[i - 1] %>
+        <% @succ = @musics[i + 1] %>
+        <a href="/music/<%= @prev.id %>">
+            <i style="color: #<%= @music.color %>" class="fas fa-backward play-double"></i>
+        </a>
+        <a href="/">
+            <i style="color: #<%= @music.color %>" class="fas fa-undo-alt play-single"></i>
+        </a>
+        <a href="/music/<%= @succ.id %>">
+            <i style="color: #<%= @music.color %>" class="fas fa-forward play-double"></i>
+        </a>
+        <% end %>
+        <% end %>
+    </div>
+</div>

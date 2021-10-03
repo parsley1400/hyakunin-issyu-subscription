@@ -1,0 +1,13 @@
+<form action="/search/music" method="get">
+    <input class="search" type="text" name="keyword" placeholder="&#xf002;">
+</form>
+<div class="list-music-content">
+    <% @results.each do |result| %>
+        <a href="/music/<%= result.id %>">
+            <div class="box-big">
+                <div class="icon-big" style="background: #<%= result.color %>"></div>
+                <p class="text-big"><%= result.first_1 %> <%= result.first_2 %> <%= result.first_3 %> <%= result.second_1 %> <%= result.second_2 %></p>
+            </div>
+        </a>
+    <% end %>
+</div>

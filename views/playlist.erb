@@ -1,0 +1,46 @@
+<div class="list-content">
+        <div class="list-icon-all">
+                <% @length = @musicids.length %>
+                <% if @length > 3 %>
+                    <% @ids = @musicids.limit(4) %>
+                    <% @ids.each.with_index(1) do |id, index| %>
+                        <% @color = Music.find(id.music_id).color %>
+                        <div class="list-icon list-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                    <% end %>
+                <% elsif @length > 2 %>
+                    <% @musicids.each.with_index(1) do |id, index| %>
+                        <% @color = Music.find(id.music_id).color %>
+                        <% if index == 3 %>
+                            <div class="list-icon list-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                            <div class="list-icon list-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                        <% else %>
+                            <div class="list-icon list-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                        <% end %>
+                    <% end %>
+                <% elsif @length > 1 %>
+                    <% @musicids.each.with_index(1) do |id, index| %>
+                        <% @color = Music.find(id.music_id).color %>
+                        <% if index == 1 %>
+                            <div class="list-icon list-icon-<%= index %>" style="background: #<%= @color %>"></div>
+                            <div class="list-icon list-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                        <% else %>
+                            <div class="list-icon list-icon-<%= index + 1 %>" style="background: #<%= @color %>"></div>
+                            <div class="list-icon list-icon-<%= index + 2 %>" style="background: #<%= @color %>"></div>
+                        <% end %>
+                    <% end %>
+                <% end %>
+        </div>
+        <div class="list-title"><p><%= @playlist.name %></p><a href="/playlist"><i class="fas fa-undo-alt ranking-arrow"></i></a></div>
+        <div class="list-explanation"><%= @playlist.explanation %></div>
+    <div class="list-music-content">
+    <% @musicids.each do |music| %>
+    <% @music = Music.find(music.music_id) %>
+        <a href="/playlist/<%= @id %>/music/<%= @music.id %>">
+            <div class="box-big">
+                <div class="icon-big" style="background: #<%= @music.color %>"></div>
+                <p class="text-big"><%= @music.first_1 %> <%= @music.first_2 %> <%= @music.first_3 %> <%= @music.second_1 %> <%= @music.second_2 %></p>
+            </div>
+        </a>
+    <% end %>
+    </div>
+</div>

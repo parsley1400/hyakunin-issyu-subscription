@@ -80,7 +80,7 @@ h1{
 /*music*/
 .music-content{
     width:calc(100vw - 40px);
-    height:calc(100vh - 60px);
+    height:calc(100% - 60px);
 }
 
 .music-top{
@@ -129,7 +129,7 @@ h1{
 }
 
 .music-translation{
-    height:calc(100vh - 568.5px);
+    height:calc(100% - 568.5px);
     padding:30px 0;
     width:100%;
 }
@@ -197,11 +197,11 @@ h1{
 .rank-small{
     font-size:14px;
     font-weight:800;
-    width:20px;
+    width:40px;
     height:20px;
     line-height:20px;
     text-align:center;
-    margin:0 10px;
+    margin:0px;
 }
 
 .text-small{

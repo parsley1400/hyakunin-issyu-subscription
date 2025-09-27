@@ -1,0 +1,92 @@
+*{
+    margin:0;
+    padding:0;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight:400;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+}
+
+header{
+    background:#3D62AD;
+    height: 15vh;
+    width:100vw;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+h2 img{
+    height:40px;
+    margin-right:10px;
+}
+
+.description{
+    height:10vh;
+    width:100vw;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.description p{
+    margin-top:-5px;
+}
+
+.box{
+    height:75vh;
+    width:100vw;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#3D62AD;
+    color:#fff;
+}
+
+.howtouse{
+    width:50vw;
+}
+
+.howtouse h3{
+    margin-top:20px;
+}
+
+h4{
+    margin-top:20px;
+}
+
+.box p{
+    background:#fff;
+    color:#000;
+    padding:5px;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+/*font*/
+h1{
+    font-size:48px;
+    color:#fff;
+    font-weight:700;
+}
+
+h2{
+    font-size:36px;
+    display:flex;
+    align-items:center;
+}
+
+h3{
+    font-size:24px;
+}
+
+h4{
+    font-size:18px;
+}
+
+p{
+    font-size:15px;
+}

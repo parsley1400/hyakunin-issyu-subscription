@@ -11,7 +11,7 @@ gem 'pg', '~> 1.2'
 gem 'rake', '~> 13.0'
 
 group :development do
-  gem 'debase'
+  # gem 'debase'
   gem 'fastri'
   gem 'rcodetools'
   gem 'rubocop'

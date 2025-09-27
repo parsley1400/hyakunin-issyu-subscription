@@ -9,14 +9,16 @@
 # production:
 #   <<: *default
 
-development:
+default: &default
   adapter: postgresql
   encoding: unicode
-  database: s_todo
   pool: 5
+  timeout: 5000
+
+development:
+  <<: *default
+  database: s_todo_development
 
 production:
-  adapter: postgresql
-  encoding: unicode
-  pool: 5
+  <<: *default
   url: <%= ENV['DATABASE_URL'] %>

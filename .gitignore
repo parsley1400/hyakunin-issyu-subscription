@@ -1,1 +1,4 @@
 .bundle/
+/.env
+/config/database.yml
+/vendor/bundle

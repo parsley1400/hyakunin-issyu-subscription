@@ -7,7 +7,7 @@ gem 'webrick', '~> 1.7'
 
 gem 'activerecord', '~> 6.1'
 gem 'sinatra-activerecord', '~> 2.0'
-gem 'pg', '~> 1.2'
+gem 'pg', '~> 1.5'
 gem 'rake', '~> 13.0'
 
 group :development do

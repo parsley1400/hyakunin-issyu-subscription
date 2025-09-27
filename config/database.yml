@@ -17,4 +17,5 @@ development:
   timeout: 5000
 
 production:
+  adapter: postgresql
   url: <%= ENV['DATABASE_URL'] %>
